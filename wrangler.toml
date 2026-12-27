@@ -1,0 +1,12 @@
+name = "crillion"
+compatibility_date = "2026-12-12"
+pages_build_output_dir = "./dist"
+
+[[kv_namespaces]]
+binding = "CRILLION_KV"
+id = "c3bd1b069bb240b9a8a9d9c455deb46c"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "crillion-db"
+database_id = "41059895-945e-4d47-94f6-079ab894a7fb"

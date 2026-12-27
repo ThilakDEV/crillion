@@ -1,0 +1,401 @@
+@import "tailwindcss";
+
+@theme{
+  --color-abyss-bg: #151916;
+  --color-abyss-surface: #1d221e;
+  --color-abyss-card: #262c27;
+  --color-abyss-border: #3d463f;
+  --color-cyan-glow: #e5c158;
+  --color-cyan-soft: #d2c59b;
+  --color-krill-pink: #e05a4d;
+  --color-krill-pink-dark: #7a241c;
+  --color-turf-pixel: #245a36;
+  --color-turf-pixel-light: #2e7245;
+  --color-sky-pixel: #d3dce0;
+  --color-ink-primary: #f4f1ea;
+  --color-ink-muted: #a8b0a7;
+
+  --font-pixel: "Silkscreen", monospace;
+  --font-mono: "Space Mono", monospace;
+
+  --text-pixel-lg: 36px;
+  --text-pixel-lg--line-height: 40px;
+  --text-pixel-lg--letter-spacing: 2px;
+
+  --text-pixel-md: 22px;
+  --text-pixel-md--line-height: 28px;
+  --text-pixel-md--letter-spacing: 1px;
+
+  --text-pixel-sm: 14px;
+  --text-pixel-sm--line-height: 18px;
+  --text-pixel-sm--letter-spacing: 1px;
+
+  --text-mono-lg: 20px;
+  --text-mono-lg--line-height: 26px;
+
+  --text-mono-md: 14px;
+  --text-mono-md--line-height: 20px;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--letter-spacing: 0.8px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.krillion-logo-shadow {
+  text-shadow: 3px 3px 0px #e5c158;
+}
+
+.cyan-box-glow {
+  box-shadow: 0 0 16px rgba(229, 193, 88, 0.16),
+    inset 0 0 10px rgba(229, 193, 88, 0.06);
+}
+
+/* Batsman swing & stance */
+#batsman-arm {
+  transform-box: fill-box;
+  transform-origin: 20% 20%;
+}
+.swing-follow-through #batsman-arm {
+  animation: bat-swing 360ms steps(6, end) forwards;
+}
+@keyframes bat-swing {
+  0%   { transform: rotate(0deg) translate(0px, 0px); }
+  25%  { transform: rotate(28deg) translate(2px, 2px); }
+  65%  { transform: rotate(-118deg) translate(-6px, -8px); }
+  100% { transform: rotate(-98deg) translate(-4px, -6px); }
+}
+
+#batsman-body {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  transition: transform 200ms steps(4, end);
+}
+.swing-follow-through #batsman-body {
+  transform: rotate(-8deg) translateX(-3px);
+}
+
+/* 1 Run: Sprint from batter's end to bowler's end */
+#batsman-group {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.batsman-run-1 #batsman-group {
+  animation: sprint-single 1150ms linear 180ms forwards;
+}
+@keyframes sprint-single {
+  0%   { transform: translate(0px, 0px) scale(1); }
+  18%  { transform: translate(-2px, -30px) scale(0.96); }
+  36%  { transform: translate(-4px, -62px) scale(0.92); }
+  54%  { transform: translate(-2px, -94px) scale(0.88); }
+  72%  { transform: translate(-4px, -124px) scale(0.84); }
+  90%  { transform: translate(-3px, -150px) scale(0.8); }
+  100% { transform: translate(-3px, -156px) scale(0.78); }
+}
+
+/* 2 Runs: Sprint to bowler's end and run back to batter's end */
+.batsman-run-2 #batsman-group {
+  animation: sprint-double 1800ms linear 160ms forwards;
+}
+@keyframes sprint-double {
+  0%   { transform: translate(0px, 0px) scale(1); }
+  14%  { transform: translate(-3px, -48px) scale(0.93); }
+  28%  { transform: translate(-2px, -98px) scale(0.86); }
+  45%  { transform: translate(-4px, -152px) scale(0.78); }
+  52%  { transform: translate(-4px, -156px) scale(0.78); }
+  66%  { transform: translate(-1px, -106px) scale(0.85); }
+  82%  { transform: translate(-3px, -50px) scale(0.93); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+/* Try Again reset */
+.try-again-reset #batsman-body {
+  animation: ready-stance 480ms steps(4, end) forwards;
+}
+@keyframes ready-stance {
+  0%   { transform: translateY(0px) scale(0.96); opacity: 0.7; }
+  50%  { transform: translateY(-6px) scale(1.03); opacity: 1; }
+  100% { transform: translateY(0px) scale(1); opacity: 1; }
+}
+
+.try-again-flash {
+  animation: stage-reset-flash 520ms ease-out forwards;
+}
+@keyframes stage-reset-flash {
+  0%   { opacity: 0.45; }
+  100% { opacity: 1; }
+}
+
+/* Bowler arm */
+#bowler-arm {
+  transform-box: fill-box;
+  transform-origin: 50% 80%;
+}
+.bowling-delivery #bowler-arm {
+  animation: bowl-arm 320ms steps(6, end) forwards;
+}
+@keyframes bowl-arm {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(-160deg); }
+  100% { transform: rotate(-320deg); }
+}
+
+/* Cricket Ball Trajectories */
+#cricket-ball-group {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.ball-pitch-delivery {
+  animation: pitch-delivery 520ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes pitch-delivery {
+  0%   { opacity: 1; transform: translate(-22px, -156px) scale(0.65); }
+  70%  { opacity: 1; transform: translate(-4px, -28px) scale(0.95); }
+  100% { opacity: 1; transform: translate(0px, 0px) scale(1); }
+}
+
+.ball-fly-0  { animation: fly-bowled 620ms cubic-bezier(0.2, 0.8, 0.3, 1) forwards; }
+.ball-fly-1  { animation: fly-single 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.ball-fly-2  { animation: fly-two 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.ball-fly-3  { animation: fly-three 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.ball-fly-4  { animation: fly-boundary 850ms cubic-bezier(0.2, 0.9, 0.3, 1) forwards; }
+.ball-fly-6  { animation: fly-sixer 1000ms cubic-bezier(0.18, 0.92, 0.3, 1) forwards; }
+.ball-fly-10 { animation: fly-moon 1300ms cubic-bezier(0.16, 0.88, 0.26, 1) forwards; }
+
+@keyframes fly-bowled {
+  0%   { opacity: 1; transform: translate(0px, -125px) scale(0.8); }
+  65%  { opacity: 1; transform: translate(0px, 16px) scale(1); }
+  100% { opacity: 1; transform: translate(-20px, 26px) scale(0.95); }
+}
+@keyframes fly-single {
+  0%   { opacity: 1; transform: translate(0px, 0px) scale(1); }
+  50%  { opacity: 1; transform: translate(-62px, -34px) scale(1.05); }
+  100% { opacity: 1; transform: translate(-106px, -22px) scale(0.84); }
+}
+@keyframes fly-two {
+  0%   { opacity: 1; transform: translate(0px, 0px) scale(1); }
+  50%  { opacity: 1; transform: translate(108px, -62px) scale(1.08); }
+  100% { opacity: 1; transform: translate(185px, -44px) scale(0.8); }
+}
+@keyframes fly-three {
+  0%   { opacity: 1; transform: translate(0px, 0px) scale(1); }
+  50%  { opacity: 1; transform: translate(-138px, -84px) scale(1.12); }
+  100% { opacity: 1; transform: translate(-236px, -64px) scale(0.76); }
+}
+@keyframes fly-boundary {
+  0%   { opacity: 1; transform: translate(0px, 0px) scale(1); }
+  35%  { opacity: 1; transform: translate(135px, -36px) scale(1.04); }
+  75%  { opacity: 1; transform: translate(255px, -68px) scale(0.88); }
+  100% { opacity: 1; transform: translate(298px, -82px) scale(0.76); }
+}
+@keyframes fly-sixer {
+  0%   { opacity: 1; transform: translate(0px, 0px) scale(1); }
+  45%  { opacity: 1; transform: translate(-122px, -205px) scale(1.38); }
+  85%  { opacity: 1; transform: translate(-215px, -226px) scale(0.95); }
+  100% { opacity: 1; transform: translate(-228px, -214px) scale(0.72); }
+}
+@keyframes fly-moon {
+  0%   { opacity: 1; transform: translate(0px, 0px) scale(1); }
+  40%  { opacity: 1; transform: translate(92px, -172px) scale(1.42); }
+  82%  { opacity: 1; transform: translate(216px, -296px) scale(0.86); }
+  100% { opacity: 1; transform: translate(244px, -314px) scale(0.55); }
+}
+
+/* Fire tracking line for 6 and 10 runs */
+.fire-trail-line {
+  stroke-dasharray: 520;
+  stroke-dashoffset: 520;
+  animation: draw-fire-trail 980ms ease-out forwards;
+}
+.fire-trail-line-moon {
+  stroke-dasharray: 640;
+  stroke-dashoffset: 640;
+  animation: draw-fire-trail-moon 1300ms ease-out forwards;
+}
+
+@keyframes draw-fire-trail {
+  0%   { stroke-dashoffset: 520; opacity: 0.95; }
+  80%  { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0.55; }
+}
+@keyframes draw-fire-trail-moon {
+  0%   { stroke-dashoffset: 640; opacity: 0.95; }
+  55%  { stroke-dashoffset: 120; opacity: 0.95; }
+  82%  { stroke-dashoffset: 0; opacity: 0.35; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+/* 10-Run Cutaway: Zoom into ball + fading trail into Moon & Stars */
+.moon-ball-zoom-flight {
+  animation: moon-ball-zoom 1350ms cubic-bezier(0.22, 0.85, 0.32, 1) forwards;
+}
+@keyframes moon-ball-zoom {
+  0%   { transform: translate(0px, 0px) scale(1.55) rotate(-140deg); opacity: 1; }
+  38%  { transform: translate(34px, -26px) scale(1.95) rotate(-15deg); opacity: 1; }
+  78%  { transform: translate(78px, -52px) scale(0.95) rotate(85deg); opacity: 1; }
+  100% { transform: translate(90px, -60px) scale(0.55) rotate(130deg); opacity: 0.95; }
+}
+
+.moon-cutaway-trail {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  animation: moon-cutaway-fade 1300ms ease-out forwards;
+}
+@keyframes moon-cutaway-fade {
+  0%   { stroke-dashoffset: 140; opacity: 0.95; }
+  45%  { stroke-dashoffset: 40; opacity: 1; }
+  78%  { stroke-dashoffset: 0; opacity: 0.35; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.moon-cutaway-flash {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: moon-flash-pop 520ms steps(4, end) 980ms forwards;
+}
+@keyframes moon-flash-pop {
+  0%   { opacity: 0; transform: scale(0.35); }
+  50%  { opacity: 1; transform: scale(1.25); }
+  100% { opacity: 0.85; transform: scale(1); }
+}
+
+/* Boundary rope flash on 4 */
+.boundary-flash {
+  animation: boundary-pulse 520ms steps(4, end) 560ms 2;
+}
+@keyframes boundary-pulse {
+  0%, 100% { stroke: #f4f1ea; stroke-width: 4; }
+  50%      { stroke: #e5c158; stroke-width: 8; }
+}
+
+/* Stands & Moon impact burst */
+.impact-burst {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: burst-pop 520ms steps(4, end) 850ms forwards;
+}
+.moon-burst {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: burst-pop 620ms steps(4, end) 1080ms forwards;
+}
+@keyframes burst-pop {
+  0%   { opacity: 0; transform: scale(0.3); }
+  45%  { opacity: 1; transform: scale(1.25); }
+  100% { opacity: 0.9; transform: scale(1); }
+}
+
+/* Wicket bails */
+#wicket-bails {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 280ms steps(4, end), opacity 280ms ease-out;
+}
+.stumps-broken #wicket-bails {
+  transform: translate(14px, -18px) rotate(48deg);
+  opacity: 0.75;
+}
+
+/* Broadcast Cutaway Zoom Animations (3, 4, 6, 10) */
+.cutaway-zoom-in {
+  animation: cutaway-pop 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes cutaway-pop {
+  0%   { opacity: 0; transform: scale(0.55); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.ball-zoom-spin {
+  animation: zoom-ball-spin 820ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes zoom-ball-spin {
+  0%   { transform: scale(0.35) rotate(-140deg); }
+  65%  { transform: scale(1.12) rotate(12deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* Umpire waving for 4 */
+.umpire-wave-arm {
+  transform-box: fill-box;
+  transform-origin: 18% 50%;
+  animation: wave-four 360ms steps(4, end) infinite alternate;
+}
+@keyframes wave-four {
+  0%   { transform: rotate(-28deg) translateX(-4px); }
+  100% { transform: rotate(28deg) translateX(6px); }
+}
+
+/* Umpire lifting both hands for 6 */
+.umpire-raise-left {
+  transform-box: fill-box;
+  transform-origin: 80% 85%;
+  animation: raise-six-left 360ms steps(4, end) forwards;
+}
+.umpire-raise-right {
+  transform-box: fill-box;
+  transform-origin: 20% 85%;
+  animation: raise-six-right 360ms steps(4, end) forwards;
+}
+@keyframes raise-six-left {
+  0%   { transform: rotate(-95deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes raise-six-right {
+  0%   { transform: rotate(95deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Wrong answer shake */
+@keyframes input-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-input-shake {
+  animation: input-shake 320ms steps(4, end);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #batsman-arm, #batsman-body, #batsman-group, #bowler-arm,
+  #cricket-ball-group, #wicket-bails, #stadium-stage,
+  .fire-trail-line, .fire-trail-line-moon, .umpire-wave-arm,
+  .umpire-raise-left, .umpire-raise-right, .ball-zoom-spin {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

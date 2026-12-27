@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-12",
+  "overNumber": 1,
+  "prompts": [
+    { "ball": 1, "id": "b1", "text": "Name a batter who has scored an IPL century for Royal Challengers Bengaluru." },
+    { "ball": 2, "id": "b2", "text": "Name a bowler who took a 5-wicket haul in a Men's ODI World Cup match." },
+    { "ball": 3, "id": "b3", "text": "Name a player who captained India in at least one Test match." },
+    { "ball": 4, "id": "b4", "text": "Name an overseas player who won the IPL Orange Cap." },
+    { "ball": 5, "id": "b5", "text": "Name a player who played for both Mumbai Indians and Chennai Super Kings." },
+    { "ball": 6, "id": "b6", "text": "Name a bowler who has taken a hat-trick in the IPL." }
+  ]
+}

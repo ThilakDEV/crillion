@@ -1,0 +1,78 @@
+{
+  "b1": {
+    "answers": [
+      { "canonicalName": "Virat Kohli", "aliases": ["virat kohli", "kohli", "vk"], "points": 10, "tier": "Gully Pick" },
+      { "canonicalName": "Chris Gayle", "aliases": ["chris gayle", "gayle"], "points": 10, "tier": "Gully Pick" },
+      { "canonicalName": "AB de Villiers", "aliases": ["ab de villiers", "abd", "de villiers"], "points": 15, "tier": "Cult/Meme Pick" },
+      { "canonicalName": "Rajat Patidar", "aliases": ["rajat patidar", "patidar"], "points": 30, "tier": "First XI" },
+      { "canonicalName": "Devdutt Padikkal", "aliases": ["devdutt padikkal", "padikkal"], "points": 60, "tier": "Squad Player" },
+      { "canonicalName": "Manish Pandey", "aliases": ["manish pandey", "pandey"], "points": 85, "tier": "Ranji Legend" },
+      { "canonicalName": "Will Jacks", "aliases": ["will jacks", "jacks"], "points": 100, "tier": "One in a Crillion" }
+    ],
+    "topGems": ["Will Jacks", "Manish Pandey"]
+  },
+  "b2": {
+    "answers": [
+      { "canonicalName": "Mohammed Shami", "aliases": ["mohammed shami", "shami"], "points": 10, "tier": "Gully Pick" },
+      { "canonicalName": "Mitchell Starc", "aliases": ["mitchell starc", "starc"], "points": 10, "tier": "Gully Pick" },
+      { "canonicalName": "Ashish Nehra", "aliases": ["ashish nehra", "nehra"], "points": 15, "tier": "Cult/Meme Pick" },
+      { "canonicalName": "Glenn McGrath", "aliases": ["glenn mcgrath", "mcgrath"], "points": 30, "tier": "First XI" },
+      { "canonicalName": "Lasith Malinga", "aliases": ["lasith malinga", "malinga"], "points": 30, "tier": "First XI" },
+      { "canonicalName": "Shahid Afridi", "aliases": ["shahid afridi", "afridi"], "points": 60, "tier": "Squad Player" },
+      { "canonicalName": "Kemar Roach", "aliases": ["kemar roach", "roach"], "points": 85, "tier": "Ranji Legend" },
+      { "canonicalName": "Austin Codrington", "aliases": ["austin codrington", "codrington"], "points": 100, "tier": "One in a Crillion" }
+    ],
+    "topGems": ["Austin Codrington", "Kemar Roach"]
+  },
+  "b3": {
+    "answers": [
+      { "canonicalName": "Virat Kohli", "aliases": ["virat kohli", "kohli"], "points": 10, "tier": "Gully Pick" },
+      { "canonicalName": "MS Dhoni", "aliases": ["ms dhoni", "dhoni", "mahendra singh dhoni"], "points": 10, "tier": "Gully Pick" },
+      { "canonicalName": "Rohit Sharma", "aliases": ["rohit sharma", "rohit"], "points": 10, "tier": "Gully Pick" },
+      { "canonicalName": "KL Rahul", "aliases": ["kl rahul"], "points": 15, "tier": "Cult/Meme Pick" },
+      { "canonicalName": "Sourav Ganguly", "aliases": ["sourav ganguly", "ganguly"], "points": 30, "tier": "First XI" },
+      { "canonicalName": "Ajinkya Rahane", "aliases": ["ajinkya rahane", "rahane"], "points": 60, "tier": "Squad Player" },
+      { "canonicalName": "Jasprit Bumrah", "aliases": ["jasprit bumrah", "bumrah"], "points": 60, "tier": "Squad Player" },
+      { "canonicalName": "Polly Umrigar", "aliases": ["polly umrigar", "umrigar"], "points": 85, "tier": "Ranji Legend" },
+      { "canonicalName": "Gulabrai Ramchand", "aliases": ["gulabrai ramchand", "ramchand"], "points": 100, "tier": "One in a Crillion" }
+    ],
+    "topGems": ["Gulabrai Ramchand", "Polly Umrigar"]
+  },
+  "b4": {
+    "answers": [
+      { "canonicalName": "David Warner", "aliases": ["david warner", "warner"], "points": 10, "tier": "Gully Pick" },
+      { "canonicalName": "Chris Gayle", "aliases": ["chris gayle", "gayle"], "points": 10, "tier": "Gully Pick" },
+      { "canonicalName": "Jos Buttler", "aliases": ["jos buttler", "buttler"], "points": 30, "tier": "First XI" },
+      { "canonicalName": "Kane Williamson", "aliases": ["kane williamson", "williamson"], "points": 60, "tier": "Squad Player" },
+      { "canonicalName": "Matthew Hayden", "aliases": ["matthew hayden", "hayden"], "points": 60, "tier": "Squad Player" },
+      { "canonicalName": "Michael Hussey", "aliases": ["michael hussey", "hussey", "mike hussey"], "points": 85, "tier": "Ranji Legend" },
+      { "canonicalName": "Shaun Marsh", "aliases": ["shaun marsh", "marsh"], "points": 100, "tier": "One in a Crillion" }
+    ],
+    "topGems": ["Shaun Marsh", "Michael Hussey"]
+  },
+  "b5": {
+    "answers": [
+      { "canonicalName": "Dwayne Bravo", "aliases": ["dwayne bravo", "bravo", "dj bravo"], "points": 10, "tier": "Gully Pick" },
+      { "canonicalName": "Harbhajan Singh", "aliases": ["harbhajan singh", "harbhajan", "bhajji"], "points": 10, "tier": "Gully Pick" },
+      { "canonicalName": "Ambati Rayudu", "aliases": ["ambati rayudu", "rayudu"], "points": 15, "tier": "Cult/Meme Pick" },
+      { "canonicalName": "Parthiv Patel", "aliases": ["parthiv patel", "parthiv"], "points": 30, "tier": "First XI" },
+      { "canonicalName": "Robin Uthappa", "aliases": ["robin uthappa", "uthappa"], "points": 60, "tier": "Squad Player" },
+      { "canonicalName": "Karn Sharma", "aliases": ["karn sharma"], "points": 85, "tier": "Ranji Legend" },
+      { "canonicalName": "Jacob Oram", "aliases": ["jacob oram", "oram"], "points": 100, "tier": "One in a Crillion" }
+    ],
+    "topGems": ["Jacob Oram", "Karn Sharma"]
+  },
+  "b6": {
+    "answers": [
+      { "canonicalName": "Amit Mishra", "aliases": ["amit mishra", "mishra"], "points": 10, "tier": "Gully Pick" },
+      { "canonicalName": "Yuvraj Singh", "aliases": ["yuvraj singh", "yuvraj", "yuvi"], "points": 10, "tier": "Gully Pick" },
+      { "canonicalName": "Rohit Sharma", "aliases": ["rohit sharma", "rohit"], "points": 15, "tier": "Cult/Meme Pick" },
+      { "canonicalName": "Yuzvendra Chahal", "aliases": ["yuzvendra chahal", "chahal"], "points": 30, "tier": "First XI" },
+      { "canonicalName": "Sunil Narine", "aliases": ["sunil narine", "narine"], "points": 30, "tier": "First XI" },
+      { "canonicalName": "Rashid Khan", "aliases": ["rashid khan", "rashid"], "points": 60, "tier": "Squad Player" },
+      { "canonicalName": "Lakshmipathy Balaji", "aliases": ["lakshmipathy balaji", "balaji"], "points": 85, "tier": "Ranji Legend" },
+      { "canonicalName": "Pravin Tambe", "aliases": ["pravin tambe", "tambe"], "points": 100, "tier": "One in a Crillion" }
+    ],
+    "topGems": ["Pravin Tambe", "Lakshmipathy Balaji"]
+  }
+}

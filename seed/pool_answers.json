@@ -1,0 +1,152 @@
+{
+  "q1": {
+    "gem": "Nuwan Zoysa",
+    "answers": [
+      { "canonicalName": "Harbhajan Singh", "aliases": ["harbhajan", "bhajji"], "tier": 1 },
+      { "canonicalName": "Jasprit Bumrah", "aliases": ["bumrah"], "tier": 1 },
+      { "canonicalName": "Wasim Akram", "aliases": ["wasim", "akram"], "tier": 1 },
+      { "canonicalName": "Stuart Broad", "aliases": ["broad"], "tier": 1 },
+      { "canonicalName": "Irfan Pathan", "aliases": ["irfan", "pathan"], "tier": 2 },
+      { "canonicalName": "Shane Warne", "aliases": ["warne"], "tier": 2 },
+      { "canonicalName": "Glenn McGrath", "aliases": ["mcgrath"], "tier": 3 },
+      { "canonicalName": "Jimmy Anderson", "aliases": ["anderson", "james anderson"], "tier": 3 },
+      { "canonicalName": "Peter Siddle", "aliases": ["siddle"], "tier": 3 },
+      { "canonicalName": "Mitchell Starc", "aliases": ["starc"], "tier": 3 },
+      { "canonicalName": "Chetan Sharma", "aliases": ["chetan"], "tier": 4 },
+      { "canonicalName": "Rangana Herath", "aliases": ["herath"], "tier": 4 },
+      { "canonicalName": "Keshav Maharaj", "aliases": ["maharaj"], "tier": 4 },
+      { "canonicalName": "Scott Boland", "aliases": ["boland"], "tier": 4 },
+      { "canonicalName": "Merv Hughes", "aliases": ["merv", "hughes"], "tier": 6 },
+      { "canonicalName": "Alok Kapali", "aliases": ["kapali"], "tier": 6 },
+      { "canonicalName": "Sohag Gazi", "aliases": ["gazi"], "tier": 6 },
+      { "canonicalName": "Nuwan Zoysa", "aliases": ["zoysa", "nuwan"], "tier": 10 }
+    ]
+  },
+  "q2": {
+    "gem": "Kochi Tuskers Kerala",
+    "answers": [
+      { "canonicalName": "Royal Challengers Bengaluru", "aliases": ["rcb", "royal challengers", "bangalore", "bengaluru"], "tier": 1 },
+      { "canonicalName": "Delhi Capitals", "aliases": ["dc", "delhi", "delhi daredevils"], "tier": 1 },
+      { "canonicalName": "Punjab Kings", "aliases": ["pbks", "kxip", "punjab", "kings xi"], "tier": 1 },
+      { "canonicalName": "Lucknow Super Giants", "aliases": ["lsg", "lucknow"], "tier": 2 },
+      { "canonicalName": "Rising Pune Supergiant", "aliases": ["rps", "pune", "rising pune"], "tier": 3 },
+      { "canonicalName": "Pune Warriors India", "aliases": ["pwi", "pune warriors"], "tier": 4 },
+      { "canonicalName": "Gujarat Lions", "aliases": ["gl", "gujarat lions"], "tier": 4 },
+      { "canonicalName": "Kochi Tuskers Kerala", "aliases": ["kochi", "tuskers", "kerala"], "tier": 10 }
+    ]
+  },
+  "q3": {
+    "gem": "Sridharan Sriram",
+    "answers": [
+      { "canonicalName": "Sourav Ganguly", "aliases": ["ganguly", "dada"], "tier": 1 },
+      { "canonicalName": "Adam Gilchrist", "aliases": ["gilchrist", "gilly"], "tier": 1 },
+      { "canonicalName": "Chris Gayle", "aliases": ["gayle"], "tier": 1 },
+      { "canonicalName": "Shikhar Dhawan", "aliases": ["dhawan", "gabbar"], "tier": 1 },
+      { "canonicalName": "David Warner", "aliases": ["warner"], "tier": 1 },
+      { "canonicalName": "Sanath Jayasuriya", "aliases": ["jayasuriya", "sanath"], "tier": 2 },
+      { "canonicalName": "Gautam Gambhir", "aliases": ["gambhir"], "tier": 2 },
+      { "canonicalName": "Matthew Hayden", "aliases": ["hayden"], "tier": 3 },
+      { "canonicalName": "Alastair Cook", "aliases": ["cook"], "tier": 3 },
+      { "canonicalName": "Graeme Smith", "aliases": ["graeme smith"], "tier": 3 },
+      { "canonicalName": "Marcus Trescothick", "aliases": ["trescothick"], "tier": 4 },
+      { "canonicalName": "Tamim Iqbal", "aliases": ["tamim"], "tier": 4 },
+      { "canonicalName": "Upul Tharanga", "aliases": ["tharanga"], "tier": 6 },
+      { "canonicalName": "Salman Butt", "aliases": ["salman butt"], "tier": 6 },
+      { "canonicalName": "Sridharan Sriram", "aliases": ["sriram"], "tier": 10 }
+    ]
+  },
+  "q4": {
+    "gem": "Manuka Oval",
+    "answers": [
+      { "canonicalName": "Melbourne Cricket Ground", "aliases": ["mcg", "melbourne"], "tier": 1 },
+      { "canonicalName": "Sydney Cricket Ground", "aliases": ["scg", "sydney"], "tier": 1 },
+      { "canonicalName": "The Gabba", "aliases": ["gabba", "brisbane"], "tier": 1 },
+      { "canonicalName": "Adelaide Oval", "aliases": ["adelaide"], "tier": 2 },
+      { "canonicalName": "WACA Ground", "aliases": ["waca", "perth"], "tier": 3 },
+      { "canonicalName": "Optus Stadium", "aliases": ["optus", "perth stadium"], "tier": 3 },
+      { "canonicalName": "Bellerive Oval", "aliases": ["bellerive", "hobart", "blundstone"], "tier": 4 },
+      { "canonicalName": "Marrara Oval", "aliases": ["marrara", "darwin"], "tier": 6 },
+      { "canonicalName": "Cazaly's Stadium", "aliases": ["cazalys", "cairns"], "tier": 6 },
+      { "canonicalName": "Manuka Oval", "aliases": ["manuka", "canberra"], "tier": 10 }
+    ]
+  },
+  "q5": {
+    "gem": "Lance Klusener",
+    "answers": [
+      { "canonicalName": "Virat Kohli", "aliases": ["kohli", "virat"], "tier": 1 },
+      { "canonicalName": "Sachin Tendulkar", "aliases": ["sachin", "tendulkar"], "tier": 1 },
+      { "canonicalName": "Yuvraj Singh", "aliases": ["yuvraj", "yuvi"], "tier": 1 },
+      { "canonicalName": "Glenn McGrath", "aliases": ["mcgrath"], "tier": 2 },
+      { "canonicalName": "Kane Williamson", "aliases": ["williamson", "kane"], "tier": 2 },
+      { "canonicalName": "Mitchell Starc", "aliases": ["starc"], "tier": 3 },
+      { "canonicalName": "Sanath Jayasuriya", "aliases": ["jayasuriya"], "tier": 3 },
+      { "canonicalName": "Martin Crowe", "aliases": ["crowe", "martin crowe"], "tier": 4 },
+      { "canonicalName": "Wasim Akram", "aliases": ["wasim", "akram"], "tier": 4 },
+      { "canonicalName": "Lance Klusener", "aliases": ["klusener", "zulu"], "tier": 10 }
+    ]
+  },
+  "q6": {
+    "gem": "Timed out",
+    "answers": [
+      { "canonicalName": "Bowled", "aliases": ["bowled", "clean bowled"], "tier": 1 },
+      { "canonicalName": "Caught", "aliases": ["caught", "catch"], "tier": 1 },
+      { "canonicalName": "LBW", "aliases": ["lbw", "leg before", "leg before wicket"], "tier": 1 },
+      { "canonicalName": "Run out", "aliases": ["run out", "runout"], "tier": 1 },
+      { "canonicalName": "Stumped", "aliases": ["stumped", "stumping"], "tier": 2 },
+      { "canonicalName": "Hit wicket", "aliases": ["hit wicket", "hitwicket"], "tier": 3 },
+      { "canonicalName": "Obstructing the field", "aliases": ["obstructing", "obstruction"], "tier": 4 },
+      { "canonicalName": "Handled the ball", "aliases": ["handled the ball", "handling"], "tier": 6 },
+      { "canonicalName": "Hit the ball twice", "aliases": ["hit twice", "hit the ball twice"], "tier": 6 },
+      { "canonicalName": "Timed out", "aliases": ["timed out", "timeout"], "tier": 10 }
+    ]
+  },
+  "q7": {
+    "gem": "Will Jacks",
+    "answers": [
+      { "canonicalName": "Virat Kohli", "aliases": ["kohli", "vk"], "tier": 1 },
+      { "canonicalName": "Chris Gayle", "aliases": ["gayle"], "tier": 1 },
+      { "canonicalName": "AB de Villiers", "aliases": ["abd", "de villiers"], "tier": 2 },
+      { "canonicalName": "Rajat Patidar", "aliases": ["patidar"], "tier": 3 },
+      { "canonicalName": "Devdutt Padikkal", "aliases": ["padikkal"], "tier": 4 },
+      { "canonicalName": "Manish Pandey", "aliases": ["pandey"], "tier": 6 },
+      { "canonicalName": "Will Jacks", "aliases": ["jacks"], "tier": 10 }
+    ]
+  },
+  "q8": {
+    "gem": "Austin Codrington",
+    "answers": [
+      { "canonicalName": "Mohammed Shami", "aliases": ["shami"], "tier": 1 },
+      { "canonicalName": "Mitchell Starc", "aliases": ["starc"], "tier": 1 },
+      { "canonicalName": "Ashish Nehra", "aliases": ["nehra"], "tier": 2 },
+      { "canonicalName": "Glenn McGrath", "aliases": ["mcgrath"], "tier": 3 },
+      { "canonicalName": "Lasith Malinga", "aliases": ["malinga"], "tier": 3 },
+      { "canonicalName": "Shahid Afridi", "aliases": ["afridi"], "tier": 4 },
+      { "canonicalName": "Kemar Roach", "aliases": ["roach"], "tier": 6 },
+      { "canonicalName": "Austin Codrington", "aliases": ["codrington"], "tier": 10 }
+    ]
+  },
+  "q9": {
+    "gem": "Shaun Marsh",
+    "answers": [
+      { "canonicalName": "David Warner", "aliases": ["warner"], "tier": 1 },
+      { "canonicalName": "Chris Gayle", "aliases": ["gayle"], "tier": 1 },
+      { "canonicalName": "Jos Buttler", "aliases": ["buttler"], "tier": 3 },
+      { "canonicalName": "Kane Williamson", "aliases": ["williamson"], "tier": 4 },
+      { "canonicalName": "Matthew Hayden", "aliases": ["hayden"], "tier": 4 },
+      { "canonicalName": "Michael Hussey", "aliases": ["hussey", "mike hussey"], "tier": 6 },
+      { "canonicalName": "Shaun Marsh", "aliases": ["marsh"], "tier": 10 }
+    ]
+  },
+  "q10": {
+    "gem": "Jacob Oram",
+    "answers": [
+      { "canonicalName": "Dwayne Bravo", "aliases": ["bravo", "dj bravo"], "tier": 1 },
+      { "canonicalName": "Harbhajan Singh", "aliases": ["harbhajan", "bhajji"], "tier": 1 },
+      { "canonicalName": "Ambati Rayudu", "aliases": ["rayudu"], "tier": 2 },
+      { "canonicalName": "Parthiv Patel", "aliases": ["parthiv"], "tier": 3 },
+      { "canonicalName": "Robin Uthappa", "aliases": ["uthappa"], "tier": 4 },
+      { "canonicalName": "Karn Sharma", "aliases": ["karn sharma"], "tier": 6 },
+      { "canonicalName": "Jacob Oram", "aliases": ["oram"], "tier": 10 }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+[
+  { "id": "q1", "category": "Test Cricket", "question": "Name a bowler who has taken a Test match hat-trick." },
+  { "id": "q2", "category": "IPL Franchise", "question": "Name an IPL team (current or defunct) that has never won the title." },
+  { "id": "q3", "category": "Batting Greats", "question": "Name a left-handed batter who has opened in men's ODIs." },
+  { "id": "q4", "category": "Iconic Grounds", "question": "Name an international Test cricket stadium in Australia." },
+  { "id": "q5", "category": "World Cup", "question": "Name a player who won Player of the Tournament in a Men's ODI World Cup." },
+  { "id": "q6", "category": "Cricket Rules", "question": "Name a way a batter can be dismissed in cricket." },
+  { "id": "q7", "category": "IPL Records", "question": "Name a batter who has scored an IPL century for Royal Challengers Bengaluru." },
+  { "id": "q8", "category": "World Cup", "question": "Name a bowler who took a 5-wicket haul in a Men's ODI World Cup match." },
+  { "id": "q9", "category": "IPL Records", "question": "Name an overseas player who won the IPL Orange Cap." },
+  { "id": "q10", "category": "IPL Trivia", "question": "Name a player who played for both Mumbai Indians and Chennai Super Kings." }
+]
