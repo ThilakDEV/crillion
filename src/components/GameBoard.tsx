@@ -6,6 +6,16 @@ import {
   type JerseyKit,
   type StadiumTheme,
 } from "../data/themes";
+import {
+  cgGameplayStart,
+  cgGameplayStop,
+  cgHappyTime,
+  cgRequestMidgameAd,
+  getPortalMuted,
+  initCrazyGames,
+  isCrazyGamesBuild,
+  subscribePortalMute,
+} from "../lib/crazygames";
 import { generateScorePostcard, type GeneratedPostcard } from "../lib/postcard";
 import { playSound } from "../lib/sound";
 import {
@@ -30,6 +40,7 @@ type Phase =
   | "SUMMARY";
 
 const TIME_PRESETS = [15, 25, 40, 60];
+const API_BASE = (import.meta.env.VITE_API_BASE ?? "").replace(/\/$/, "");
 
 function wait(ms: number): Promise<void> {
   return new Promise((resolve) => window.setTimeout(resolve, ms));
@@ -73,6 +84,8 @@ export function GameBoard() {
   const [stadiumLocked, setStadiumLocked] = useState(false);
   const [jersey, setJersey] = useState<JerseyKit>(JERSEYS[0]);
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const [portalMuted, setPortalMuted] = useState(false);
+  const [adPaused, setAdPaused] = useState(false);
 
   const [svgClass, setSvgClass] = useState("");
   const [stageClass, setStageClass] = useState("");
@@ -95,6 +108,9 @@ export function GameBoard() {
 
   const inputRef = useRef<HTMLInputElement>(null);
   const animTokenRef = useRef(0);
+  const prevGameplayActiveRef = useRef(false);
+
+  const effectiveSound = soundEnabled && !portalMuted && !adPaused;
 
   const currentDiffMeta =
     DIFFICULTIES.find((d) => d.id === difficulty) ?? DIFFICULTIES[1];
@@ -103,6 +119,38 @@ export function GameBoard() {
   const totalWickets = results.filter((r) => r.runs === 0).length;
   const overDecimal = results.length === 6 ? "OV 1.0" : `OV 0.${results.length}`;
   const currentPrompt = prompts[ballIdx];
+
+  // Initialize CrazyGames SDK v3 and sync portal mute state
+  useEffect(() => {
+    void initCrazyGames().then((ready) => {
+      if (!ready) return;
+      setPortalMuted(getPortalMuted());
+      subscribePortalMute((muted) => setPortalMuted(muted));
+    });
+  }, []);
+
+  // Automatically balance CrazyGames gameplayStart / gameplayStop events
+  const isGameplayActive =
+    (phase === "BOWLING" ||
+      phase === "PLAYING" ||
+      phase === "MINIMIZING" ||
+      phase === "ANIMATING" ||
+      phase === "REVEAL") &&
+    !adPaused &&
+    !showSettingsModal &&
+    !showStadiumModal &&
+    !showJerseyModal &&
+    !showRarity &&
+    !postcard;
+
+  useEffect(() => {
+    if (isGameplayActive && !prevGameplayActiveRef.current) {
+      cgGameplayStart();
+    } else if (!isGameplayActive && prevGameplayActiveRef.current) {
+      cgGameplayStop();
+    }
+    prevGameplayActiveRef.current = isGameplayActive;
+  }, [isGameplayActive]);
 
   function updateDifficulty(next: DifficultyLevel) {
     setDifficulty(next);
@@ -145,7 +193,7 @@ export function GameBoard() {
       setPhase("BOWLING");
 
       const token = animTokenRef.current;
-      playSound("bowl", soundEnabled);
+      playSound("bowl", effectiveSound);
       setSvgClass("bowling-delivery");
       setBallClass("ball-pitch-delivery");
 
@@ -157,7 +205,7 @@ export function GameBoard() {
         window.setTimeout(() => inputRef.current?.focus(), 20);
       }, 560);
     },
-    [ballSeconds, soundEnabled]
+    [ballSeconds, effectiveSound]
   );
 
   async function fetchOver(activeDiff: DifficultyLevel): Promise<OverResponse> {
@@ -165,7 +213,7 @@ export function GameBoard() {
     const storedRaw = localStorage.getItem(storageKey);
     const seenIds: string[] = storedRaw ? (JSON.parse(storedRaw) as string[]) : [];
 
-    const res = await fetch("/api/over", {
+    const res = await fetch(`${API_BASE}/api/over`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ excludeIds: seenIds, difficulty: activeDiff }),
@@ -195,16 +243,18 @@ export function GameBoard() {
       setStadium((prev) => pickRandomStadium(prev.id));
     }
 
-    const data = await fetchOver(difficulty);
-    setOverNumber(1);
-    setPlayDate(data.playDate);
-    setPrompts(data.prompts);
-    setLoadingOver(false);
-    triggerDelivery(0);
+    try {
+      const data = await fetchOver(difficulty);
+      setOverNumber(1);
+      setPlayDate(data.playDate);
+      setPrompts(data.prompts);
+      triggerDelivery(0);
+    } finally {
+      setLoadingOver(false);
+    }
   }
 
-  async function handleTryAgain() {
-    setLoadingOver(true);
+  async function startNextOverAfterAd() {
     setPostcard(null);
     setResults([]);
     setPercentile(null);
@@ -216,21 +266,36 @@ export function GameBoard() {
       setStadium((prev) => pickRandomStadium(prev.id));
     }
 
-    playSound("tryAgain", soundEnabled);
+    playSound("tryAgain", soundEnabled && !portalMuted);
     setPhase("PREPARING");
     setStageClass("try-again-flash");
     setSvgClass("try-again-reset");
 
-    const [data] = await Promise.all([fetchOver(difficulty), wait(560)]);
-    setOverNumber((n) => n + 1);
-    setPlayDate(data.playDate);
-    setPrompts(data.prompts);
-    setLoadingOver(false);
-    triggerDelivery(0);
+    try {
+      const [data] = await Promise.all([fetchOver(difficulty), wait(560)]);
+      setOverNumber((n) => n + 1);
+      setPlayDate(data.playDate);
+      setPrompts(data.prompts);
+      triggerDelivery(0);
+    } finally {
+      setLoadingOver(false);
+    }
+  }
+
+  function handleTryAgain() {
+    if (loadingOver) return;
+    setLoadingOver(true);
+    cgRequestMidgameAd({
+      onPause: () => setAdPaused(true),
+      onResume: () => {
+        setAdPaused(false);
+        void startNextOverAfterAd();
+      },
+    });
   }
 
   function handleGoHome() {
-    playSound("home", soundEnabled);
+    playSound("home", effectiveSound);
     resetAnimations();
     setPostcard(null);
     setOverNumber(1);
@@ -243,16 +308,16 @@ export function GameBoard() {
     setPhase("START");
   }
 
-  // Shot Clock: keeps running during retries until valid hit, LEAVE, or 0s
+  // Shot Clock: pauses during ads; keeps running during retries until valid hit, LEAVE, or 0s
   useEffect(() => {
-    if (phase !== "PLAYING") return;
+    if (phase !== "PLAYING" || adPaused) return;
     if (timeLeft <= 0) {
       void finalizeDotOrTimeout(true);
       return;
     }
     const id = window.setTimeout(() => setTimeLeft((t) => t - 1), 1000);
     return () => window.clearTimeout(id);
-  }, [phase, timeLeft]);
+  }, [phase, timeLeft, adPaused]);
 
   async function playRunChoreography(runs: RunTier, token: number) {
     setActiveRun(runs);
@@ -261,34 +326,31 @@ export function GameBoard() {
     if (runs === 0) {
       setSvgClass("stumps-broken");
       setBallClass("ball-fly-0");
-      playSound("wicket", soundEnabled);
+      playSound("wicket", effectiveSound);
       await wait(700);
       return;
     }
 
     if (runs === 1) {
-      // Batsman sprints from batter's end to bowler's end
       setSvgClass("swing-follow-through batsman-run-1");
       setBallClass("ball-fly-1");
-      playSound("hit", soundEnabled);
+      playSound("hit", effectiveSound);
       await wait(1380);
       return;
     }
 
     if (runs === 2) {
-      // Batsman sprints to bowler's end and runs back to batter's end
       setSvgClass("swing-follow-through batsman-run-2");
       setBallClass("ball-fly-2");
-      playSound("hit", soundEnabled);
+      playSound("hit", effectiveSound);
       await wait(1980);
       return;
     }
 
     if (runs === 3) {
-      // Ball races deep, then zooms into the spinning ball with big 3
       setSvgClass("swing-follow-through");
       setBallClass("ball-fly-3");
-      playSound("hit", soundEnabled);
+      playSound("hit", effectiveSound);
       await wait(680);
       if (animTokenRef.current !== token) return;
       setCutaway("ZOOM_BALL_3");
@@ -297,10 +359,9 @@ export function GameBoard() {
     }
 
     if (runs === 4) {
-      // Ball rockets to boundary rope, then umpire zooms in & waves for 4
       setSvgClass("swing-follow-through");
       setBallClass("ball-fly-4");
-      playSound("boundary", soundEnabled);
+      playSound("boundary", effectiveSound);
       await wait(940);
       if (animTokenRef.current !== token) return;
       setCutaway("ZOOM_UMPIRE_4");
@@ -309,10 +370,9 @@ export function GameBoard() {
     }
 
     if (runs === 6) {
-      // Fire-trail ball flies directly into stands, then umpire zooms & lifts both hands
       setSvgClass("swing-follow-through");
       setBallClass("ball-fly-6");
-      playSound("sixer", soundEnabled);
+      playSound("sixer", effectiveSound);
       await wait(1120);
       if (animTokenRef.current !== token) return;
       setCutaway("ZOOM_UMPIRE_6");
@@ -321,10 +381,9 @@ export function GameBoard() {
     }
 
     // 10 Runs: Fire-trail ball rockets past the stands straight to the Moon
-    // 10 Runs: Fire-trail ball rockets past the stands straight to the Moon
     setSvgClass("swing-follow-through");
     setBallClass("ball-fly-10");
-    playSound("sixer", soundEnabled);
+    playSound("sixer", effectiveSound);
     await wait(1320);
     if (animTokenRef.current !== token) return;
     setCutaway("ZOOM_MOON_10");
@@ -336,7 +395,7 @@ export function GameBoard() {
     setIsSubmitting(true);
     inputRef.current?.blur();
 
-    const res = await fetch("/api/validate", {
+    const res = await fetch(`${API_BASE}/api/validate`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ promptId: currentPrompt.id, guess: "" }),
@@ -374,7 +433,7 @@ export function GameBoard() {
     if (!trimmed || !currentPrompt || isSubmitting || phase !== "PLAYING") return;
     setIsSubmitting(true);
 
-    const res = await fetch("/api/validate", {
+    const res = await fetch(`${API_BASE}/api/validate`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -391,9 +450,13 @@ export function GameBoard() {
       setWrongMessage(`"${trimmed}" IS NOT ON THE CARD — TRY AGAIN!`);
       setInputShake(false);
       window.requestAnimationFrame(() => setInputShake(true));
-      playSound("wicket", soundEnabled);
+      playSound("wicket", effectiveSound);
       window.setTimeout(() => inputRef.current?.focus(), 20);
       return;
+    }
+
+    if (data.runs === 10) {
+      cgHappyTime();
     }
 
     // VALID ANSWER: Blur input, play custom run choreography, then show Reveal scorecard
@@ -444,8 +507,12 @@ export function GameBoard() {
     setShowAnalysis(false);
     setPhase("SUMMARY");
 
+    if (totalRuns >= 32) {
+      cgHappyTime();
+    }
+
     try {
-      const res = await fetch("/api/score", {
+      const res = await fetch(`${API_BASE}/api/score`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -614,16 +681,16 @@ export function GameBoard() {
           onClick={() => {
             const next = !soundEnabled;
             setSoundEnabled(next);
-            if (next) playSound("hit", true);
+            if (next && !portalMuted && !adPaused) playSound("hit", true);
           }}
           aria-label="Toggle sound effects"
           title="Toggle sound effects"
           className={`w-10 h-10 bg-abyss-surface/95 border-2 border-cyan-glow flex items-center justify-center cyan-box-glow hover:bg-cyan-glow hover:text-abyss-bg transition-colors ${
-            soundEnabled ? "text-cyan-glow" : "text-ink-muted"
+            effectiveSound ? "text-cyan-glow" : "text-ink-muted"
           }`}
         >
           <span className="material-symbols-outlined text-mono-lg" aria-hidden="true">
-            {soundEnabled ? "volume_up" : "volume_off"}
+            {effectiveSound ? "volume_up" : "volume_off"}
           </span>
         </button>
 
@@ -937,7 +1004,7 @@ export function GameBoard() {
               </div>
             )}
 
-            {/* Shot Score Card Reveal (Compact for 1 Run, Bold Number Badge, Press ENTER to Continue) */}
+            {/* Shot Score Card Reveal (Press ENTER still advances to Next Ball) */}
             {phase === "REVEAL" && latestResult && (
               <div className="absolute inset-x-gutter-md top-1/2 -translate-y-1/2 z-30 flex justify-center pointer-events-none">
                 <div
@@ -1088,16 +1155,18 @@ export function GameBoard() {
                   <span>HOME</span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => void handleOpenSharePostcard()}
-                  className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm min-h-[44px] bg-abyss-card border border-abyss-border text-ink-primary font-mono text-mono-sm uppercase hover:border-cyan-glow"
-                >
-                  <span className="material-symbols-outlined text-mono-lg" aria-hidden="true">
-                    share
-                  </span>
-                  <span>SHARE</span>
-                </button>
+                {!isCrazyGamesBuild() && (
+                  <button
+                    type="button"
+                    onClick={() => void handleOpenSharePostcard()}
+                    className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm min-h-[44px] bg-abyss-card border border-abyss-border text-ink-primary font-mono text-mono-sm uppercase hover:border-cyan-glow"
+                  >
+                    <span className="material-symbols-outlined text-mono-lg" aria-hidden="true">
+                      share
+                    </span>
+                    <span>SHARE</span>
+                  </button>
+                )}
 
                 <button
                   type="button"
@@ -1114,7 +1183,7 @@ export function GameBoard() {
               <button
                 type="button"
                 disabled={loadingOver}
-                onClick={() => void handleTryAgain()}
+                onClick={handleTryAgain}
                 className="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] bg-abyss-card border-2 border-cyan-glow text-cyan-glow font-pixel text-pixel-sm uppercase hover:bg-cyan-glow hover:text-abyss-bg disabled:opacity-50"
               >
                 <span>{loadingOver ? "DEALING..." : "↻ TRY AGAIN"}</span>
@@ -1232,7 +1301,7 @@ export function GameBoard() {
                       type="button"
                       onClick={() => {
                         updateDifficulty(item.id);
-                        playSound("hit", soundEnabled);
+                        playSound("hit", effectiveSound);
                       }}
                       className={`flex items-center justify-between gap-gutter-sm p-gutter-sm text-left bg-abyss-card border ${
                         active
@@ -1272,7 +1341,7 @@ export function GameBoard() {
                       type="button"
                       onClick={() => {
                         updateTimeLimit(sec);
-                        playSound("hit", soundEnabled);
+                        playSound("hit", effectiveSound);
                       }}
                       className={`px-gutter-md py-gutter-xs font-pixel text-mono-sm bg-abyss-card border ${
                         active
@@ -1414,7 +1483,7 @@ export function GameBoard() {
                     onClick={() => {
                       setStadiumLocked(true);
                       setStadium(s);
-                      playSound("hit", soundEnabled);
+                      playSound("hit", effectiveSound);
                     }}
                     className={`flex items-center gap-gutter-sm p-gutter-sm text-left bg-abyss-card border ${
                       active
@@ -1448,7 +1517,7 @@ export function GameBoard() {
                 onClick={() => {
                   setStadiumLocked(false);
                   setStadium((prev) => pickRandomStadium(prev.id));
-                  playSound("tryAgain", soundEnabled);
+                  playSound("tryAgain", effectiveSound);
                 }}
                 className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[44px] bg-abyss-card border border-abyss-border text-cyan-soft font-mono text-mono-sm uppercase hover:border-cyan-glow"
               >
@@ -1501,7 +1570,7 @@ export function GameBoard() {
                     type="button"
                     onClick={() => {
                       setJersey(j);
-                      playSound("hit", soundEnabled);
+                      playSound("hit", effectiveSound);
                     }}
                     className={`flex flex-col items-center gap-gutter-xs p-gutter-sm bg-abyss-card border ${
                       active
