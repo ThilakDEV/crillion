@@ -8,3 +8,5 @@ pipeline/cache/
 pipeline/out/
 *.log
 crazygames-dist/
+score-screenshots/
+.env.development.local
