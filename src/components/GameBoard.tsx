@@ -17,7 +17,8 @@ import {
   subscribePortalMute,
 } from "../lib/crazygames";
 import { generateScorePostcard, type GeneratedPostcard } from "../lib/postcard";
-import { playSound } from "../lib/sound";
+import { playSound, setAudioSuspended } from "../lib/sound";
+import { showY8Interstitial } from "../lib/y8";
 import {
   DIFFICULTIES,
   type BallResult,
@@ -39,6 +40,7 @@ type Phase =
   | "REVEAL"
   | "SUMMARY";
 
+const IS_Y8 = import.meta.env.VITE_PLATFORM === "y8";
 const TIME_PRESETS = [15, 25, 40, 60];
 const API_BASE = (import.meta.env.VITE_API_BASE ?? "").replace(/\/$/, "");
 
@@ -86,6 +88,8 @@ export function GameBoard() {
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [portalMuted, setPortalMuted] = useState(false);
   const [adPaused, setAdPaused] = useState(false);
+  const [focusPaused, setFocusPaused] = useState(false);
+  const completedOversRef = useRef(0);
 
   const [svgClass, setSvgClass] = useState("");
   const [stageClass, setStageClass] = useState("");
@@ -110,7 +114,46 @@ export function GameBoard() {
   const animTokenRef = useRef(0);
   const prevGameplayActiveRef = useRef(false);
 
-  const effectiveSound = soundEnabled && !portalMuted && !adPaused;
+  const isPaused = adPaused || focusPaused;
+  const effectiveSound = soundEnabled && !portalMuted && !isPaused;
+  const isStrictPortal = isCrazyGamesBuild() || IS_Y8;
+
+  // Suspend Web Audio immediately when muted, paused for an ad, or tab loses focus
+  useEffect(() => {
+    setAudioSuspended(!effectiveSound);
+  }, [effectiveSound]);
+
+  // Y8 QA requirement: pause timer & mute on tab switch/blur + block page scroll keys
+  useEffect(() => {
+    const handleHide = () => setFocusPaused(true);
+    const handleShow = () => {
+      if (!document.hidden) setFocusPaused(false);
+    };
+    const handleVisibility = () => (document.hidden ? handleHide() : handleShow());
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || target?.isContentEditable) {
+        return;
+      }
+      if (["Space", "ArrowUp", "ArrowDown", "PageUp", "PageDown"].includes(e.code)) {
+        e.preventDefault();
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibility);
+    window.addEventListener("blur", handleHide);
+    window.addEventListener("focus", handleShow);
+    window.addEventListener("keydown", handleKeyDown, { passive: false });
+
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibility);
+      window.removeEventListener("blur", handleHide);
+      window.removeEventListener("focus", handleShow);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   const currentDiffMeta =
     DIFFICULTIES.find((d) => d.id === difficulty) ?? DIFFICULTIES[1];
@@ -136,7 +179,7 @@ export function GameBoard() {
       phase === "MINIMIZING" ||
       phase === "ANIMATING" ||
       phase === "REVEAL") &&
-    !adPaused &&
+    !isPaused &&
     !showSettingsModal &&
     !showStadiumModal &&
     !showJerseyModal &&
@@ -266,7 +309,7 @@ export function GameBoard() {
       setStadium((prev) => pickRandomStadium(prev.id));
     }
 
-    playSound("tryAgain", soundEnabled && !portalMuted);
+    playSound("tryAgain", soundEnabled && !portalMuted && !focusPaused);
     setPhase("PREPARING");
     setStageClass("try-again-flash");
     setSvgClass("try-again-reset");
@@ -285,6 +328,22 @@ export function GameBoard() {
   function handleTryAgain() {
     if (loadingOver) return;
     setLoadingOver(true);
+    completedOversRef.current += 1;
+
+    if (IS_Y8) {
+      void (async () => {
+        if (completedOversRef.current % 2 === 0) {
+          await showY8Interstitial(
+            "over-complete",
+            () => setAdPaused(true),
+            () => setAdPaused(false)
+          );
+        }
+        await startNextOverAfterAd();
+      })();
+      return;
+    }
+
     cgRequestMidgameAd({
       onPause: () => setAdPaused(true),
       onResume: () => {
@@ -310,14 +369,14 @@ export function GameBoard() {
 
   // Shot Clock: pauses during ads; keeps running during retries until valid hit, LEAVE, or 0s
   useEffect(() => {
-    if (phase !== "PLAYING" || adPaused) return;
+    if (phase !== "PLAYING" || isPaused) return;
     if (timeLeft <= 0) {
       void finalizeDotOrTimeout(true);
       return;
     }
     const id = window.setTimeout(() => setTimeLeft((t) => t - 1), 1000);
     return () => window.clearTimeout(id);
-  }, [phase, timeLeft, adPaused]);
+  }, [phase, timeLeft, isPaused]);
 
   async function playRunChoreography(runs: RunTier, token: number) {
     setActiveRun(runs);
@@ -681,7 +740,7 @@ export function GameBoard() {
           onClick={() => {
             const next = !soundEnabled;
             setSoundEnabled(next);
-            if (next && !portalMuted && !adPaused) playSound("hit", true);
+            if (next && !portalMuted && !isPaused) playSound("hit", true);
           }}
           aria-label="Toggle sound effects"
           title="Toggle sound effects"
@@ -1155,7 +1214,7 @@ export function GameBoard() {
                   <span>HOME</span>
                 </button>
 
-                {!isCrazyGamesBuild() && (
+                {!isStrictPortal && (
                   <button
                     type="button"
                     onClick={() => void handleOpenSharePostcard()}

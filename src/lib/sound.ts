@@ -82,3 +82,12 @@ export function playSound(kind: SoundKind, enabled: boolean): void {
     // Ignore autoplay errors
   }
 }
+
+export function setAudioSuspended(suspended: boolean): void {
+  if (!audioCtx) return;
+  if (suspended && audioCtx.state === "running") {
+    void audioCtx.suspend().catch(() => {});
+  } else if (!suspended && audioCtx.state === "suspended") {
+    void audioCtx.resume().catch(() => {});
+  }
+}

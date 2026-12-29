@@ -10,3 +10,8 @@ pipeline/out/
 crazygames-dist/
 score-screenshots/
 .env.development.local
+y8-dist/
+itch-dist/
+playgama-dist/
+*.zip
+.env.development.local
